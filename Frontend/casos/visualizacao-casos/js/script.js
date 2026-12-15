@@ -5,7 +5,7 @@ async function retornarCasos() {
 
     if (!token) {
         alert("Token não encontrado. Faça login novamente.");
-        window.location.href = "../login/login.html"; // Redireciona para o login se não houver token
+        window.location.href = "../../login/login.html"; // Redireciona para o login se não houver token
         return;
     }
 

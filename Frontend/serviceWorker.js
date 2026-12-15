@@ -1,23 +1,23 @@
-service-worker.js
-
 const CACHE_NAME = 'GOP-gestaoOdontolegalPericial';
 const urlsToCache = [
-  './', 
   './adm/cadastro-usuario/cadastro-usuario.html',
   './adm/cadastro-usuario/css/cadastro-usuario.css',
   './adm/cadastro-usuario/js/cadastro-usuario.js',
   './casos/cadastro-casos/cadastro-caso.html',
   './casos/cadastro-casos/css/cadastro-caso.css',
-  './casos/cadastro-casos/js/cadastro-caso.js',
+  './casos/cadastro-casos/js/cadastrar-caso.js',
+  './casos/cadastro-casos/js/validacao.js',
   './casos/visualizacao-caso-especifico/visualizacao-de-caso.html',
   './casos/visualizacao-caso-especifico/css/style.css',
-  './casos/visualizacao-caso-especifico/js/script.js',
+  './casos/visualizacao-caso-especifico/js/requisicao-http.js',
+  './casos/visualizacao-caso-especifico/js/vis-caso-espe.js',
   './casos/visualizacao-casos/vis-casos.html',
   './casos/visualizacao-casos/css/vis-casos.css',
   './casos/visualizacao-casos/js/script.js',
   './login/login.html',
   './login/css/login.css',
-  './login/js/script.js', 
+  './login/js/login.js',
+  './manifest.json',
 ];
 
 self.addEventListener('install', function(event) {

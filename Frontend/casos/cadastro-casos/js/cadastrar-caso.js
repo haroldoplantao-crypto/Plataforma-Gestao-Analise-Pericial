@@ -1,5 +1,5 @@
 const formulario = document.querySelector('#form-cadastro-caso');
-const url = "http://localhost:3000/casos/";
+const url = "http://localhost:5000/api/casos";
 
 const nome = document.querySelector('#nome');
 const local = document.querySelector('#local');
@@ -37,7 +37,8 @@ async function postDados(dadosFormulario) {
             method: 'POST',
             body: JSON.stringify(dadosFormulario), // Converte o objeto para JSON
             headers: {
-                "Content-Type": "application/json" // Corrigido "content-type" para "Content-Type"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`
             }
         });
 
