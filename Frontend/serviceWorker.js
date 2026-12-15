@@ -14,9 +14,6 @@ const urlsToCache = [
   './casos/visualizacao-casos/vis-casos.html',
   './casos/visualizacao-casos/css/vis-casos.css',
   './casos/visualizacao-casos/js/script.js',
-  './login/login.html',
-  './login/css/login.css',
-  './login/js/login.js',
   './manifest.json',
 ];
 

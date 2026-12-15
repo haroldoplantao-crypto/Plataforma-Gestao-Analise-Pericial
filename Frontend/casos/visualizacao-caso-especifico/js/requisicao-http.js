@@ -9,9 +9,7 @@ const casoId = urlSerachParams.get("id")
 async function getIndividualCaso(){
     try{
         const url = `http://localhost:5000/api/casos/${casoId}`;
-        const response = await fetch(url, {
-            headers: { "Authorization": `Bearer ${localStorage.getItem("token")}` }
-        });
+        const response = await fetch(url);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }

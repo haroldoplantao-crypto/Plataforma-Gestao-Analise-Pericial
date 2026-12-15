@@ -1,20 +1,11 @@
 async function retornarCasos() {
     const url = "http://localhost:5000/api/casos";
     const tabela = document.querySelector('#tabela-corpo');
-    const token = localStorage.getItem("token"); // Recupera o token salvo no login
-
-    if (!token) {
-        alert("Token não encontrado. Faça login novamente.");
-        window.location.href = "../../login/login.html"; // Redireciona para o login se não houver token
-        return;
-    }
-
     try {
         const requisicao = await fetch(url, {
             method: "GET",
             headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}` // Passa o token no cabeçalho
+                "Content-Type": "application/json"
             }
         });
 

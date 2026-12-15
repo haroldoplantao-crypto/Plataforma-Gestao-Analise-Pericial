@@ -31,10 +31,10 @@ Siga os passos abaixo para configurar o projeto localmente:
    ```bash
    npm install
    ```
-3. Abra a pasta `Frontend/` com o Live Server (ou outro servidor estático) e acesse `login/login.html`.
+3. Abra a pasta `Frontend/` com o Live Server (ou outro servidor estático) e acesse `casos/visualizacao-casos/vis-casos.html`.
 
 ### APIs usadas pelo frontend
-- `http://localhost:5000/api/auth/login` e `/api/auth/register`: login e cadastro de usuário.
+- `http://localhost:5000/api/auth/register`: cadastro de usuário.
 - `http://localhost:5000/api/casos`: listagem de casos.
 - `http://localhost:3000/casos`: cadastro e visualização de um caso específico (`json-server`).
 
@@ -62,12 +62,6 @@ Todo o código fica dentro de `Frontend/`.
   - `js/requisicao-http.js`: requisição do caso à API.
   - `js/vis-caso-espe.js`: exibição dos detalhes do caso.
   - `visualizacao-de-caso.html`
-
-- **`login/`**: sistema de login.
-  - `assets/digital-image.png`: imagem da tela de login.
-  - `css/login.css`: estilo da tela de login.
-  - `js/login.js`: autenticação.
-  - `login.html`
 
 - **`imagens/logo/`**: ícones do app (192x192 e 144x144).
 - **`manifest.json`** e **`serviceWorker.js`**: configuração do app como PWA (instalável e com cache offline).

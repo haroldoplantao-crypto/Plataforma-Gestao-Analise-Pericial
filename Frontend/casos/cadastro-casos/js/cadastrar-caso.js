@@ -37,8 +37,7 @@ async function postDados(dadosFormulario) {
             method: 'POST',
             body: JSON.stringify(dadosFormulario), // Converte o objeto para JSON
             headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`
+                "Content-Type": "application/json"
             }
         });
 
