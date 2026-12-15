@@ -22,57 +22,51 @@ O GOP - Gestão odontolegal pericial - serve para facilitar o dia a dia das auto
 
 ## Instalação
 Siga os passos abaixo para configurar o projeto localmente:
-1. Clone o repositório:  
-   ```git clone (url-do-repositório)```
-   
-3. Instale as dependências:  
-  ```cd <nome-do-repositorio>```
-4. Inicie o Live Server ou execute o projeto.
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/haroldoplantao-crypto/Plataforma-Gestao-Analise-Pericial.git
+   cd Plataforma-Gestao-Analise-Pericial
+   ```
+2. Instale as dependências (o `json-server`, usado como API de desenvolvimento):
+   ```bash
+   npm install
+   ```
+3. Abra a pasta `Frontend/` com o Live Server (ou outro servidor estático) e acesse `casos/visualizacao-casos/vis-casos.html`.
+
+### APIs usadas pelo frontend
+- `http://localhost:5000/api/auth/register`: cadastro de usuário.
+- `http://localhost:5000/api/casos`: listagem de casos.
+- `http://localhost:3000/casos`: cadastro e visualização de um caso específico (`json-server`).
 
 ## Estrutura de pastas
-- **`adm/cadastro-usuario/:`** Contém o código fonte da página de cadastro de usuário.  
-  - `css/`: Estilo da página.  
-    - `cadastro-usuario.css`  
-  - `js/`: Funções para cadastro.  
-    - `cadastro-usuario.js`  
-  - `cadastro-usuario.html`  
+Todo o código fica dentro de `Frontend/`.
 
-- **`casos/cadastro-casos/`**: Contém o código fonte da página de cadastro de casos.  
-  - `css/`: Estilo da página.  
-    - `cadastro-caso.css`  
-  - `js/`: Funções para cadastro de caso e validação.  
-    - `cadastrar-caso.js`  
-    - `validacao.js`  
-  - `cadastro-caso.html`  
+- **`adm/cadastro-usuario/`**: página de cadastro de usuário.
+  - `css/cadastro-usuario.css`: estilo da página.
+  - `js/cadastro-usuario.js`: funções para cadastro.
+  - `cadastro-usuario.html`
 
-- **`casos/visualizacao-casos/`**: Contém o código fonte para visualizar detalhes de um caso.  
-  - `css/`: Estilo da página.  
-    - `style.css`  
-  - `js/`: Funções de requisição e visualização de caso.  
-    - `requisicao-http.js`  
-    - `vis-caso-especifico.js`  
-  - `visualizacao-de-caso.html`  
+- **`casos/cadastro-casos/`**: página de cadastro de casos.
+  - `css/cadastro-caso.css`: estilo da página.
+  - `js/cadastrar-caso.js`: envio do caso para a API.
+  - `js/validacao.js`: validação do formulário.
+  - `cadastro-caso.html`
 
-- **`casos/visualizacao-caso-especifico/`**: Contém o código fonte para visualização geral dos casos.  
-  - `css`/: Estilo da página.  
-    - `vis-casos.css`  
-  - `js/`: Scripts de visualização de todos os casos.  
-    - `script.js`  
-    - `casos.json`  
-  - `vis-casos.html`  
+- **`casos/visualizacao-casos/`**: visualização geral de todos os casos.
+  - `css/vis-casos.css`: estilo da página.
+  - `js/script.js`: busca e exibição dos casos.
+  - `vis-casos.html`
 
-- **`login/`**: Contém o sistema de login.  
-  - `assets/`: Contém imagens para a tela de login.  
-    - digital-imagem.png  
-  - `css/`: Estilo da tela de login.  
-    - `login.css`  
-  - `js/`: Scripts para autenticação.  
-    - `login.js`  
-  - `login.html`  
+- **`casos/visualizacao-caso-especifico/`**: detalhes de um caso.
+  - `css/style.css`: estilo da página.
+  - `js/requisicao-http.js`: requisição do caso à API.
+  - `js/vis-caso-espe.js`: exibição dos detalhes do caso.
+  - `visualizacao-de-caso.html`
 
-- **Arquivos na raiz do projeto:**  
-  - `.gitignore`  
-  - `README.md`  
-  - `package-lock.json`  
-  - `package.json`  
+- **`imagens/logo/`**: ícones do app (192x192 e 144x144).
+- **`manifest.json`** e **`serviceWorker.js`**: configuração do app como PWA (instalável e com cache offline).
 
+- **Arquivos na raiz do projeto:**
+  - `.gitignore`
+  - `README.md`
+  - `package.json` e `package-lock.json`

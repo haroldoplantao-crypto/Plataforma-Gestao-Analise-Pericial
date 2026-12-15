@@ -31,18 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const token = localStorage.getItem("token");
-    if (!token) {
-      alert("Você precisa estar logado como administrador.");
-      return;
-    }
-
     try {
       const response = await fetch("http://localhost:5000/api/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`, 
         },
         body: JSON.stringify({
           cpf,

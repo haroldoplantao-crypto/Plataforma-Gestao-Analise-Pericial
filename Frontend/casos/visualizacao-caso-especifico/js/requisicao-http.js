@@ -8,8 +8,11 @@ const casoId = urlSerachParams.get("id")
 
 async function getIndividualCaso(){
     try{
-        const url = `http://localhost:3000/casos/${casoId}`;
+        const url = `http://localhost:5000/api/casos/${casoId}`;
         const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
         const caso = await response.json()
         // console.log(caso);
         window.document.title = `${caso.nome}`
@@ -40,7 +43,7 @@ function templateCaso(caso) {
                 <td class="tipo-caso">${caso.tipo}</td>
                 <td class="status-caso"><span class="badge status-${caso.status.toLowerCase().replace(" ", "-")}">${caso.status}</span></td>
                 <td class="data-abertura-caso">${dataFormatada}</td>
-                <td class="perito-caso">${caso.peritoResponsavel}</td>
+                <td class="perito-caso">${caso.peritoResponsavel?.nome || caso.peritoResponsavel || "Sem perito"}</td>
             </tr>`;
 }
 
